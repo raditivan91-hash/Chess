@@ -18,10 +18,31 @@ jobs:
         run: |
           unzip -o chess_overlay_android_github_ready.zip -d .
           test -f chess_overlay_android/app/build.gradle.kts
-          test -f chess_overlay_android/.github/workflows/build-apk.yml
+
+      - name: Configure Android plugin repositories
+        working-directory: chess_overlay_android
+        run: |
+          cat > settings.gradle.kts <<'EOF'
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          rootProject.name = "ChessOverlay"
+          include(":app")
+          EOF
 
       - name: Set up Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
@@ -41,5 +62,3 @@ jobs:
           name: chess-overlay-apk
           path: chess_overlay_android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-
-# Trigger build from repository update.
