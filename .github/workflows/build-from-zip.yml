@@ -41,6 +41,11 @@ jobs:
           include(":app")
           EOF
 
+      - name: Enable AndroidX
+        working-directory: chess_overlay_android
+        run: |
+          printf '\nandroid.useAndroidX=true\nandroid.enableJetifier=true\n' >> gradle.properties
+
       - name: Set up Java 17
         uses: actions/setup-java@v5
         with:
