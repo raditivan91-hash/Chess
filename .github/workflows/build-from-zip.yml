@@ -23,6 +23,10 @@ jobs:
         run: |
           find chess_overlay_android/app/src/main/java -name '*.kt' -print0 | xargs -0 sed -i 's/isFakeBoldText = true/setFakeBoldText(true)/g'
 
+      - name: Remove unsupported fake-bold assignments
+        run: |
+          sed -i '/setFakeBoldText(true)/d' chess_overlay_android/app/src/main/java/com/chessoverlay/assistant/FloatingOverlayService.kt chess_overlay_android/app/src/main/java/com/chessoverlay/assistant/MainActivity.kt
+
       - name: Configure Android plugin repositories
         working-directory: chess_overlay_android
         run: |
