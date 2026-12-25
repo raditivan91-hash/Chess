@@ -41,3 +41,5 @@ jobs:
           name: chess-overlay-apk
           path: chess_overlay_android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+# Trigger build from repository update.
